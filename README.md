@@ -117,3 +117,14 @@ guigu-ssyx-parent：父工程，根目录，管理子模块：
 ### 7 其他资源
 
 实体类、数据库脚本、项目中使用的工具类、前端源码等都在资料文件夹中，实体类直接复制到model模块，后续不做说明。
+
+## License
+
+本项目基于 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) 开源，详见根目录 [LICENSE](LICENSE)。
+
+## 联系
+
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞
+- Gitee：[gitee.com/itxinfei/itxinfei-groupbuy](https://gitee.com/itxinfei/itxinfei-groupbuy)
