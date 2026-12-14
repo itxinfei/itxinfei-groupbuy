@@ -19,25 +19,28 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.3.6.RELEASE</version>
+        <version>4.0.10</version>
+        <relativePath/>
     </parent>
 
     <properties>
         <skipTests>true</skipTests>
-        <java.version>1.8</java.version>
-        <cloud.version>Hoxton.SR8</cloud.version>
-        <alibaba.version>2.2.2.RELEASE</alibaba.version>
-        <mybatis-plus.version>3.4.1</mybatis-plus.version>
-        <mysql.version>8.0.30</mysql.version>
-        <jwt.version>0.7.0</jwt.version>
-        <fastjson.version>2.0.0</fastjson.version>
+        <java.version>25</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <cloud.version>2025.1.5</cloud.version>
+        <alibaba.version>2025.1.0.0</alibaba.version>
+        <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
+        <jwt.version>0.12.6</jwt.version>
+        <fastjson.version>2.0.58</fastjson.version>
         <httpclient.version>4.5.1</httpclient.version>
         <easyexcel.version>3.1.0</easyexcel.version>
         <aliyun.version>4.1.1</aliyun.version>
         <oss.version>3.9.1</oss.version>
-        <knife4j.version>2.0.8</knife4j.version>
         <jodatime.version>2.10.1</jodatime.version>
+        <commons-lang3.version>3.19.0</commons-lang3.version>
         <xxl-job.version>2.3.0</xxl-job.version>
+        <commons-io.version>2.20.0</commons-io.version>
     </properties>
 
     <!--配置dependencyManagement锁定依赖的版本-->
@@ -57,25 +60,41 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!--mybatis-plus 持久层-->
+            <!--mybatis-plus 持久层（Boot 4 专用坐标）-->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
                 <version>${mybatis-plus.version}</version>
             </dependency>
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>${mysql.version}</version>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-extension</artifactId>
+                <version>${mybatis-plus.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-spring-boot-starter</artifactId>
-                <version>2.0.8</version>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <!--JWT：0.12 线拆成 api/impl/jackson 三个构件-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jwt.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt</artifactId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
                 <version>${jwt.version}</version>
             </dependency>
             <dependency>
@@ -105,12 +124,68 @@
                 <version>${jodatime.version}</version>
             </dependency>
             <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.xuxueli</groupId>
                 <artifactId>xxl-job-core</artifactId>
                 <version>${xxl-job.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <!-- JDK 23+ 默认关闭注解处理，lombok 必须显式声明处理器路径，否则 @Data 等不生效 -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <proc>full</proc>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- 全 reactor 公共依赖：10 个业务服务都直接使用 IService / ServiceImpl 与 lombok -->
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-extension</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
+        </dependency>
+        <!-- 3.5.18 起 IService / ServiceImpl 独立在 mybatis-plus-spring 构件 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+        </dependency>
+    </dependencies>
     <repositories>
         <repository>
             <id>nexus-aliyun</id>
