@@ -1,7 +1,7 @@
 package com.atguigu.ssyx.sys.service;
 
 import com.atguigu.ssyx.model.sys.Ware;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 /**
  * <p>

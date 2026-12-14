@@ -7,8 +7,6 @@ import com.atguigu.ssyx.sys.service.RegionWareService;
 import com.atguigu.ssyx.vo.sys.RegionWareQueryVo;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
  * @author atguigu
  * @since 2023-04-03
  */
-@Api(tags = "开通区域接口")
 @RestController
 @RequestMapping("/admin/sys/regionWare")
 //@CrossOrigin
@@ -33,7 +30,6 @@ public class RegionWareController {
 //    url: `${api_name}/${page}/${limit}`,
 //    method: 'get',
 //    params: searchObj
-    @ApiOperation("开通区域列表")
     @GetMapping("{page}/{limit}")
     public Result list(@PathVariable Long page,
                        @PathVariable Long limit,
@@ -47,7 +43,6 @@ public class RegionWareController {
 //    url: `${api_name}/save`,
 //    method: 'post',
 //    data: role
-    @ApiOperation("添加开通区域")
     @PostMapping("save")
     public Result addRegionWare(@RequestBody RegionWare regionWare) {
         regionWareService.saveRegionWare(regionWare);
@@ -57,7 +52,6 @@ public class RegionWareController {
     //删除开通区域
 //    url: `${api_name}/remove/${id}`,
 //    method: 'delete'
-    @ApiOperation("删除开通区域")
     @DeleteMapping("remove/{id}")
     public Result remove(@PathVariable Long id) {
         regionWareService.removeById(id);
@@ -67,7 +61,6 @@ public class RegionWareController {
     //取消开通区域
 //    url: `${api_name}/updateStatus/${id}/${status}`,
 //    method: 'post'
-    @ApiOperation("取消开通区域")
     @PostMapping("updateStatus/{id}/{status}")
     public Result updateStatus(@PathVariable Long id,
                                @PathVariable Integer status) {

@@ -9,7 +9,7 @@ import com.atguigu.ssyx.vo.sys.RegionWareQueryVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -53,7 +53,7 @@ public class RegionWareServiceImpl extends ServiceImpl<RegionWareMapper, RegionW
         //判断区域是否已经开通了
         LambdaQueryWrapper<RegionWare> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(RegionWare::getRegionId,regionWare.getRegionId());
-        Integer count = baseMapper.selectCount(wrapper);
+        Long count = baseMapper.selectCount(wrapper);
         if(count > 0) { //已经存在
             //抛出自定义异常
             throw new SsyxException(ResultCodeEnum.REGION_OPEN);

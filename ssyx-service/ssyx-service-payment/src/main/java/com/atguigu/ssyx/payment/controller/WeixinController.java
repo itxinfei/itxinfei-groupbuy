@@ -4,10 +4,6 @@ import com.atguigu.ssyx.common.result.Result;
 import com.atguigu.ssyx.common.result.ResultCodeEnum;
 import com.atguigu.ssyx.payment.service.PaymentInfoService;
 import com.atguigu.ssyx.payment.service.WeixinService;
-import com.baomidou.mybatisplus.extension.api.R;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.HashMap;
 import java.util.Map;
 
-@Api(tags = "微信支付接口")
 @RestController
 @RequestMapping("/api/payment/weixin")
 public class WeixinController {

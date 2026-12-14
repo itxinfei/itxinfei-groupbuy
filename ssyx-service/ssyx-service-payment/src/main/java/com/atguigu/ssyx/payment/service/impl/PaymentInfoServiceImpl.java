@@ -12,7 +12,7 @@ import com.atguigu.ssyx.order.client.OrderFeignClient;
 import com.atguigu.ssyx.payment.mapper.PaymentInfoMappper;
 import com.atguigu.ssyx.payment.service.PaymentInfoService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -14,7 +14,6 @@ import com.atguigu.ssyx.user.utils.ConstantPropertiesUtil;
 import com.atguigu.ssyx.user.utils.HttpClientUtils;
 import com.atguigu.ssyx.vo.user.LeaderAddressVo;
 import com.atguigu.ssyx.vo.user.UserLoginVo;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
@@ -34,7 +33,6 @@ public class WeixinApiController {
     private RedisTemplate redisTemplate;
 
     //用户微信授权登录
-    @ApiOperation(value = "微信登录获取openid(小程序)")
     @GetMapping("/wxLogin/{code}")
     public Result loginWx(@PathVariable String code) {
         //1 得到微信返回code临时票据值
@@ -112,7 +110,6 @@ public class WeixinApiController {
     }
 
     @PostMapping("/auth/updateUser")
-    @ApiOperation(value = "更新用户昵称与头像")
     public Result updateUser(@RequestBody User user) {
         //获取当前登录用户id
         User user1 = userService.getById(AuthContextHolder.getUserId());

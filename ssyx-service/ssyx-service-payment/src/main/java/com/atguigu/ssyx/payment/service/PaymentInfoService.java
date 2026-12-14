@@ -1,7 +1,7 @@
 package com.atguigu.ssyx.payment.service;
 
 import com.atguigu.ssyx.model.order.PaymentInfo;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.Map;
 

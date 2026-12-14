@@ -1,7 +1,7 @@
 package com.atguigu.ssyx.product.service;
 
 import com.atguigu.ssyx.model.product.SkuImage;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.List;
 

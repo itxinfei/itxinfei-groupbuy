@@ -5,7 +5,7 @@ import com.atguigu.ssyx.acl.service.PermissionService;
 import com.atguigu.ssyx.acl.utils.PermissionHelper;
 import com.atguigu.ssyx.model.acl.Permission;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
