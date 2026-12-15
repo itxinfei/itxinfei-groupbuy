@@ -1,5 +1,22 @@
 # 企业级微服务架构项目-心飞团购
 
+<p>
+  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/star.svg?theme=gvp" alt="star" /></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/members"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/fork.svg?theme=gvp" alt="fork" /></a>
+</p>
+
+定位：一套社区团购微服务工程，围绕平台、团长、用户三个角色，走通「团长开团 → 用户下单 → 平台发货到自提点 → 用户提货」的完整链路。
+
+### 痛点与解法
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 团长、用户、平台三方流程割裂 | 三层功能架构：前台会员 / 前台团长 / 基础支撑，各司其职 |
+| 秒杀、下单并发高，库存超卖 | Redisson 分布式锁 + RabbitMQ 削峰 + 线程池异步 |
+| 商品检索慢、数据量大 | ElasticSearch + Kibana 全文检索与可视化监控 |
+| 服务间调用与注册配置复杂 | Spring Cloud Gateway + OpenFeign + Alibaba Nacos |
+| 接口文档靠手写、对不齐 | Knife4j（Swagger）自动生成 API 文档 |
+
 ## 一 项目概述
 
 ### 1 项目介绍
@@ -117,6 +134,28 @@ guigu-ssyx-parent：父工程，根目录，管理子模块：
 ### 7 其他资源
 
 实体类、数据库脚本、项目中使用的工具类、前端源码等都在资料文件夹中，实体类直接复制到model模块，后续不做说明。
+
+## 关键数字
+
+以下来自上文核心技术清单与模块结构，是工程结构统计，不是性能压测数据：
+
+- **3 个角色**：平台、团长、用户；**3 层功能架构**：会员应用 / 团长应用 / 基础支撑
+- **15+ 项技术组件**：Spring Boot / Cloud、MyBatis-Plus、Redis / Redisson、RabbitMQ、ElasticSearch、OSS、Knife4j、Nginx、微信支付、Docker 等
+- **6 类父工程模块**：parent、common、model、service、service-client、rabbit-util 等
+
+## 启动命令
+
+后端为多模块 Maven 工程（父工程 `guigu-ssyx-parent`），按注册中心 → 网关 → 各微服务顺序启动：
+
+```bash
+mvn clean install        # 根目录构建所有模块
+# 依次启动 Nacos → service-* 微服务 → 网关；前端与数据库脚本见 docs/ 资料目录
+```
+
+## 边界
+
+- 这是社区团购微服务学习 / 二次开发工程，图片为课件中的业务流程图与架构图，非运行界面截图。
+- 未附在线演示站，未做生产级压测与安全审计，接真实支付前请自行补齐验证。
 
 ## License
 
