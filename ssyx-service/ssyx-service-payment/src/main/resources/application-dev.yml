@@ -60,7 +60,7 @@ spring:
 # 微信
 weixin:
   #小程序微信公众平台appId
-  appid: wxcc651fcbab275e33
+  appid: YOUR_WX_APPID
   partner: 1481962542
   partnerkey: MXb72b9RfshXZD4FRGV5KLqmv5bx9LT9
   notifyurl: http://gmall-prod.atguigu.cn/api/payment/weixin/notify

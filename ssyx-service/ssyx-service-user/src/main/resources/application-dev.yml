@@ -34,6 +34,6 @@ wx:
   open:
     # 小程序微信appId
     # 小程序微信公众平台appId
-    app_id: wxcc651fcbab275e33
+    app_id: YOUR_WX_APPID
     # 小程序微信公众平台api秘钥
     app_secret: ${WX_APP_SECRET:}

@@ -45,4 +45,4 @@ aliyun:
   endpoint: oss-cn-beijing.aliyuncs.com
   keyid: ${ALIYUN_ACCESS_KEY:}
   keysecret: ${ALIYUN_SECRET_KEY:}
-  bucketname: ssyx-guigu
+  bucketname: YOUR_OSS_BUCKET
