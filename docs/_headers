@@ -1,0 +1,47 @@
+# Cloudflare Pages 响应头规则
+#
+# 说明：Pages 默认对所有文件发 Cache-Control: public, max-age=0, must-revalidate。
+#       HTML 必须保持短缓存，改完即生效；图片不带内容哈希，给一周缓存。
+# 约束：_headers 每条 URL 只允许一个 *，多星规则不报错但不生效。规则上限 100 条。
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/brand/*
+  Cache-Control: public, max-age=604800
+/images/*
+  Cache-Control: public, max-age=604800
+/image/*
+  Cache-Control: public, max-age=604800
+/pic/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+
+# 演示端静态资源（后台 + 各端 App）
+/demo/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+# 门禁脚本与二维码不带内容哈希，禁止长缓存（窄规则必须放在扩展名长缓存之后）
+/demo/assets/gate/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/demo/assets/gate/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Astro 构建产物：文件名带内容哈希，可长缓存
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/itxinfei-groupbuy/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

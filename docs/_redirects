@@ -1,0 +1,7 @@
+# 站点路径规则（Cloudflare Pages）
+# GitHub Pages 天然带 /itxinfei-groupbuy/ 前缀，Cloudflare 以 docs/ 为站点根，这里映射回根。
+# 顺序敏感：首条命中即生效。
+
+/itxinfei-groupbuy/       /            200
+/itxinfei-groupbuy        /itxinfei-groupbuy/      301
+/itxinfei-groupbuy/*      /:splat       200
