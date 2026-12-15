@@ -1,5 +1,7 @@
 # 企业级微服务架构项目-心飞团购
 
+> 官网：<https://itxinfei-groupbuy.pages.dev/> ｜ 演示：<https://itxinfei-groupbuy.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-groupbuy> · <https://github.com/itxinfei/itxinfei-groupbuy>
+
 <p>
   <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/star.svg?theme=gvp" alt="star" /></a>
   <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/members"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/fork.svg?theme=gvp" alt="fork" /></a>
