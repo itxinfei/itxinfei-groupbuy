@@ -32,15 +32,15 @@
         <alibaba.version>2025.1.0.0</alibaba.version>
         <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
         <jwt.version>0.12.6</jwt.version>
-        <fastjson.version>2.0.58</fastjson.version>
+        <fastjson.version>2.0.66</fastjson.version>
         <httpclient.version>4.5.1</httpclient.version>
-        <easyexcel.version>3.1.0</easyexcel.version>
+        <easyexcel.version>4.0.3</easyexcel.version>
         <aliyun.version>4.1.1</aliyun.version>
         <oss.version>3.9.1</oss.version>
         <jodatime.version>2.10.1</jodatime.version>
         <commons-lang3.version>3.19.0</commons-lang3.version>
-        <xxl-job.version>2.3.0</xxl-job.version>
-        <commons-io.version>2.20.0</commons-io.version>
+        <xxl-job.version>3.5.0</xxl-job.version>
+        <commons-io.version>2.22.0</commons-io.version>
     </properties>
 
     <!--配置dependencyManagement锁定依赖的版本-->
