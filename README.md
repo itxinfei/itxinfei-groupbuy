@@ -1,11 +1,52 @@
-# 企业级微服务架构项目-心飞团购
+<p align="center"><img src="docs/brand/banner.png" alt="心飞团购 · ITXINFEI GROUP BUY" width="100%"/></p>
 
-> 官网：<https://itxinfei-groupbuy.pages.dev/> ｜ 演示：<https://itxinfei-groupbuy.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-groupbuy> · <https://github.com/itxinfei/itxinfei-groupbuy>
+<h1 align="center">心飞团购 · 社区团购微服务工程</h1>
 
-<p>
-  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/star.svg?theme=gvp" alt="star" /></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/members"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/fork.svg?theme=gvp" alt="fork" /></a>
+<p align="center">
+  <b>平台、团长、用户三角色协同，走通「团长开团 → 用户下单 → 平台发货到自提点 → 用户提货」的完整链路</b><br/>
+  5 个后端模块、365 个 Java 文件、59 张表、62 个前端页面，Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0
 </p>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-groupbuy/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-groupbuy/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-groupbuy/demo/app/"><b>🛒 用户端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-groupbuy/demo/leader/"><b>🧺 团长工作台演示</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-groupbuy.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-groupbuy.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-groupbuy.pages.dev/demo/app/"><b>🛒 用户端演示</b></a> ·
+  <a href="https://itxinfei-groupbuy.pages.dev/demo/leader/"><b>🧺 团长工作台演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-groupbuy" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-groupbuy/members"><img src="https://gitee.com/itxinfei/itxinfei-groupbuy/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台演示账号 <code>admin / demo123456</code> 已预填，三端登录页直接点「登录」即可。完整后端需按「启动命令」本地部署。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 定位：一套社区团购微服务工程，围绕平台、团长、用户三个角色，走通「团长开团 → 用户下单 → 平台发货到自提点 → 用户提货」的完整链路。
 
