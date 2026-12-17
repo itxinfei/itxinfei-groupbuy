@@ -6,6 +6,8 @@ import java.util.List;
 
 public class Demo1 {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Demo1.class);
+
     public static void main(String[] args) {
         List<User> list = new ArrayList<>();
 
@@ -24,7 +26,7 @@ public class Demo1 {
         BigDecimal result = list.stream().map(User::getNum)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        System.out.println(result);
+        log.info(result);
     }
 }
 

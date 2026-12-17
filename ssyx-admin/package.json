@@ -4,6 +4,8 @@
   "description": "A vue admin template with Element UI & axios & iconfont & permission control & lint",
   "author": "Pan <panfree23@gmail.com>",
   "scripts": {
+    "ui:check": "node scripts/ui-style.mjs",
+    "ui:baseline": "node scripts/ui-style.mjs --update-baseline",
     "dev": "vue-cli-service serve",
     "build:prod": "vue-cli-service build",
     "build:stage": "vue-cli-service build --mode staging",
@@ -26,6 +28,11 @@
     "vuex": "3.1.0"
   },
   "devDependencies": {
+    "stylelint-declaration-strict-value": "^1.13.0",
+    "stylelint": "^16.26.1",
+    "postcss-html": "^2.0.1",
+    "postcss-less": "^9.0.0",
+    "postcss-scss": "^4.0.9",
     "@vue/cli-plugin-babel": "4.4.4",
     "@vue/cli-plugin-eslint": "4.4.4",
     "@vue/cli-plugin-unit-jest": "4.4.4",

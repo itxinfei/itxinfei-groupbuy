@@ -6,6 +6,8 @@ import java.security.NoSuchAlgorithmException;
 
 public final class MD5 {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MD5.class);
+
     public static String encrypt(String strSrc) {
         try {
             char hexChars[] = { '0', '1', '2', '3', '4', '5', '6', '7', '8',
@@ -24,7 +26,7 @@ public final class MD5 {
             }
             return new String(chars);
         } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
+            log.error("MD5 加密失败", e);
             throw new RuntimeException("MD5加密出错！！+" + e);
         }
     }

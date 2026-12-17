@@ -28,6 +28,8 @@ import java.util.Date;
 @RequestMapping(value="/api/order")
 public class OrderInfoController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OrderInfoController.class);
+
     @Autowired
     private OrderInfoService orderInfoService;
 
@@ -50,7 +52,7 @@ public class OrderInfoController {
     @GetMapping("/queryPayStatus/{orderNo}")
     public Result queryPayStatus(
             @PathVariable("orderNo") String orderNo) {
-        System.out.println(new Date().toLocaleString());
+        log.info(new Date().toLocaleString());
         for (int i = 0; i <=3; i++) {
             if(i==3) {
                 return Result.ok(ResultCodeEnum.SUCCESS);

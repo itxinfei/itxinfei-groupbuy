@@ -17,6 +17,8 @@ import jakarta.annotation.PostConstruct;
 @Component
 public class MQProducerAckConfig implements RabbitTemplate.ReturnsCallback, RabbitTemplate.ConfirmCallback {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MQProducerAckConfig.class);
+
     // 我们发送消息使用的是 RabbitTemplate 对象
     // 如果不做设置，当前的 RabbitTemplate 与这个配置类没有任何关系
     @Autowired
@@ -38,9 +40,9 @@ public class MQProducerAckConfig implements RabbitTemplate.ReturnsCallback, Rabb
     @Override
     public void confirm(CorrelationData correlationData, boolean ack, String cause) {
         if (ack) {
-            System.out.println("消息发送成功！");
+            log.info("消息发送成功！");
         } else {
-            System.out.println("消息发送失败！" + cause);
+            log.info("消息发送失败！" + cause);
         }
     }
 
@@ -50,10 +52,10 @@ public class MQProducerAckConfig implements RabbitTemplate.ReturnsCallback, Rabb
     @Override
     public void returnedMessage(ReturnedMessage returned) {
         Message message = returned.getMessage();
-        System.out.println("消息主体: " + new String(message.getBody()));
-        System.out.println("应答码: " + returned.getReplyCode());
-        System.out.println("描述：" + returned.getReplyText());
-        System.out.println("消息使用的交换器 exchange : " + returned.getExchange());
-        System.out.println("消息使用的路由键 routing : " + returned.getRoutingKey());
+        log.info("消息主体: " + new String(message.getBody()));
+        log.info("应答码: " + returned.getReplyCode());
+        log.info("描述：" + returned.getReplyText());
+        log.info("消息使用的交换器 exchange : " + returned.getExchange());
+        log.info("消息使用的路由键 routing : " + returned.getRoutingKey());
     }
 }

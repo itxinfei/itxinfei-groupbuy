@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(Exception.class) //异常处理器
     @ResponseBody  //返回json数据
     public Result error(Exception e) {
-        e.printStackTrace();
+        log.error("捕获到未处理异常", e);
         return Result.fail(null);
     }
 

@@ -12,6 +12,8 @@ import java.util.Date;
 
 public class JwtHelper {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JwtHelper.class);
+
     private static long tokenExpiration = 365L * 24 * 60 * 60 * 1000;
     // jjwt 0.12 起签名密钥必须是 SecretKey，HS512 要求密钥长度不少于 64 字节
     private static String tokenSignKey =
@@ -53,9 +55,9 @@ public class JwtHelper {
 
     public static void main(String[] args) {
         String token = JwtHelper.createToken(1L, "admin");
-        System.out.println(token);
+        log.info(token);
 
-        System.out.println(JwtHelper.getUserId(token));
-        System.out.println(JwtHelper.getUserName(token));
+        log.info("{}", JwtHelper.getUserId(token));
+        log.info(JwtHelper.getUserName(token));
     }
 }

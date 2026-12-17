@@ -16,6 +16,8 @@ import java.util.UUID;
 @Service
 public class FileUploadServiceImpl implements FileUploadService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FileUploadServiceImpl.class);
+
     @Value("${aliyun.endpoint}")
     private String endpoint;
 
@@ -62,14 +64,14 @@ public class FileUploadServiceImpl implements FileUploadService {
             // 创建PutObject请求。
             PutObjectResult result = ossClient.putObject(putObjectRequest);
             // 如果上传成功，则返回200。
-            System.out.println(result.getResponse().getStatusCode());
-            System.out.println(result.getResponse().getErrorResponseAsString());
-            System.out.println(result.getResponse().getUri());
+            log.info("{}", result.getResponse().getStatusCode());
+            log.info(result.getResponse().getErrorResponseAsString());
+            log.info(result.getResponse().getUri());
             //返回上传图片在阿里云路径
             String url = result.getResponse().getUri();
             return url;
         } catch (Exception ce) {
-            System.out.println("Error Message:" + ce.getMessage());
+            log.info("Error Message:" + ce.getMessage());
         } finally {
             if (ossClient != null) {
                 ossClient.shutdown();
