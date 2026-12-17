@@ -1,108 +1,72 @@
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-groupbuy
+ * 描述：角色授权页（树形权限）
+ */
+import { ref, reactive } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { API } from '@/api'
+
+defineOptions({ name: 'roleAuth' })
+
+const route = useRoute()
+const router = useRouter()
+
+const loading = ref(false)
+const allPermissions = ref<any[]>([])
+const defaultProps = reactive({ children: 'children', label: 'name' })
+const treeRef = ref<any>()
+
+function getCheckedIds(auths: any[], initArr: any[] = []) {
+  return auths.reduce((pre: any[], item: any) => {
+    if (item.select && item.level === 4) {
+      pre.push(item.id)
+    } else if (item.children) {
+      getCheckedIds(item.children, init_arr = pre)
+    }
+    return pre
+  }, init_arr)
+}
+
+function init() {
+  const roleId = route.params.id as string
+  getPermissions(roleId)
+}
+
+async function getPermissions(roleId: string) {
+  const result = await API.permission.toAssign(roleId)
+  allPermissions.value = result.data
+  const checkedIds = getCheckedIds(allPermissions.value)
+  treeRef.value?.setCheckedKeys(checkedIds)
+}
+
+async function save() {
+  const ids = treeRef.value?.getCheckedKeys().join(',') || ''
+  loading.value = true
+  try {
+    await API.permission.doAssign(route.params.id as string, ids)
+    loading.value = false
+    ElMessage.success('分配权限成功')
+    const roleName = route.query.roleName as string
+    router.replace('/acl/role/list', () => {
+      if (roleName) window.location.reload()
+    })
+  } catch {
+    loading.value = false
+  }
+}
+
+onMounted(init)
+</script>
+
 <template>
   <div>
-    <el-input disabled :value="$route.query.roleName"></el-input>
-    <el-tree
-      style="margin: 20px 0"
-      ref="tree"
-      :data="allPermissions"
-      node-key="id"
-      show-checkbox
-      default-expand-all
-      :props="defaultProps"
-    />
+    <el-input disabled :model-value="route.query.roleName" />
+    <el-tree ref="treeRef" style="margin: 20px 0" :data="allPermissions" node-key="id" show-checkbox default-expand-all :props="defaultProps" />
     <el-button :loading="loading" type="primary" @click="save">保存</el-button>
-    <el-button @click="$router.replace({name: 'Role'})">取消</el-button>
+    <el-button @click="router.replace({ name: 'Role' })">取消</el-button>
   </div>
 </template>
-<script>
-
-  export default {
-    name: 'roleAuth',
-
-    data() {
-      return {
-        loading: false, // 用来标识是否正在保存请求中的标识, 防止重复提交
-        allPermissions: [], // 所有
-        defaultProps: {
-          children: 'children',
-          label: 'name'
-        },
-      };
-    },
-
-    created() {
-      this.init()
-    },
-
-    methods: {
-      /*
-      初始化
-      */
-      init() {
-        const roleId = this.$route.params.id
-        this.getPermissions(roleId)
-      },
-
-      /*
-      获取指定角色的权限列表
-      */
-      getPermissions(roleId) {
-        this.$API.permission.toAssign(roleId).then(result => {
-          const allPermissions = result.data
-          this.allPermissions = allPermissions
-          const checkedIds = this.getCheckedIds(allPermissions)
-          // console.log('getPermissions() checkedIds', checkedIds)
-          this.$refs.tree.setCheckedKeys(checkedIds)
-        })
-      },
-
-      /*
-      得到所有选中的id列表
-      */
-      getCheckedIds (auths, initArr = []) {
-        return auths.reduce((pre, item) => {
-          if (item.select && item.level===4) {
-            pre.push(item.id)
-          } else if (item.children) {
-            this.getCheckedIds(item.children, initArr)
-          }
-          return pre
-        }, initArr)
-      },
-
-      /*
-      保存权限列表
-      */
-      save() {
-        var ids = this.$refs.tree.getCheckedKeys().join(",")
-        /*
-        vue elementUI tree树形控件获取父节点ID的实例
-        修改源码:
-        情况1: element-ui没有实现按需引入打包
-          node_modules\element-ui\lib\element-ui.common.js    25382行修改源码  去掉 'includeHalfChecked &&'
-          // if ((child.checked || includeHalfChecked && child.indeterminate) && (!leafOnly || leafOnly && child.isLeaf)) {
-          if ((child.checked || child.indeterminate) && (!leafOnly || leafOnly && child.isLeaf)) {
-        情况2: element-ui实现了按需引入打包
-          node_modules\element-ui\lib\tree.js    1051行修改源码  去掉 'includeHalfChecked &&'
-          // if ((child.checked || includeHalfChecked && child.indeterminate) && (!leafOnly || leafOnly && child.isLeaf)) {
-          if ((child.checked || child.indeterminate) && (!leafOnly || leafOnly && child.isLeaf)) {
-        */
-        this.loading = true
-        this.$API.permission.doAssign(this.$route.params.id, ids).then(result => {
-          this.loading = false
-          this.$message.success(result.$message || '分配权限成功')
-          // 必须在跳转前获取(跳转后通过this获取不到正确的数据了)
-          const roleName = this.$route.query.roleName
-          const roles = this.$store.getters.roles
-          this.$router.replace('/acl/role/list', () => {
-            console.log('replace onComplete')
-            // 跳转成功后, 判断如果更新的是当前用户对应角色的权限, 重新加载页面以获得最新的数据
-            if (roles.includes(roleName)) {
-              window.location.reload()
-            }
-          })
-        })
-      }
-    }
-  };
-</script>

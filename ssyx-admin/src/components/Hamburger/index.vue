@@ -1,7 +1,23 @@
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-groupbuy
+ * 描述：侧边栏折叠按钮
+ */
+defineOptions({ name: 'Hamburger' })
+defineProps<{ isActive: boolean }>()
+const emit = defineEmits<{ toggleClick: [] }>()
+
+function toggleClick() {
+  emit('toggleClick')
+}
+</script>
+
 <template>
-  <div style="padding: 0 15px;" @click="toggleClick">
+  <div style="padding: 0 15px" @click="toggleClick">
     <svg
-      :class="{'is-active':isActive}"
+      :class="{ 'is-active': isActive }"
       class="hamburger"
       viewBox="0 0 1024 1024"
       xmlns="http://www.w3.org/2000/svg"
@@ -13,23 +29,6 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'Hamburger',
-  props: {
-    isActive: {
-      type: Boolean,
-      default: false
-    }
-  },
-  methods: {
-    toggleClick() {
-      this.$emit('toggleClick')
-    }
-  }
-}
-</script>
-
 <style scoped>
 .hamburger {
   display: inline-block;
@@ -37,7 +36,6 @@ export default {
   width: 20px;
   height: 20px;
 }
-
 .hamburger.is-active {
   transform: rotate(180deg);
 }

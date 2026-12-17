@@ -1,33 +1,67 @@
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-groupbuy
+ * 描述：活动表单页
+ */
+import { ref, reactive, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import api from '@/api/activity/activityInfo'
+
+defineOptions({ name: 'ActivityInfoForm' })
+const route = useRoute()
+const router = useRouter()
+
+const activityInfo = reactive({ id: '', activityName: '', activityType: 'FULL_REDUCTION', activityDesc: '', startTime: '', endTime: '' })
+const saveBtnDisabled = ref(false)
+
+function init() {
+  if (route.params.id) {
+    fetchDataById(route.params.id as string)
+  } else {
+    Object.assign(activityInfo, { id: '', activityName: '', activityType: 'FULL_REDUCTION', activityDesc: '', startTime: '', endTime: '' })
+  }
+}
+
+watch(() => route.path, init)
+
+function saveOrUpdate() {
+  saveBtnDisabled.value = true
+  if (!activityInfo.id) { saveData() } else { updateData() }
+}
+
+async function saveData() {
+  const response = await api.save({ ...activityInfo })
+  if (response.code) { ElMessage({ type: 'success', message: response.message }); router.push({ path: '/activity/activityInfo/list' }) }
+}
+async function updateData() {
+  const response = await api.updateById({ ...activityInfo })
+  if (response.code) { ElMessage({ type: 'success', message: response.message }); router.push({ path: '/activity/activityInfo/list' }) }
+}
+function back() { router.push({ path: '/activity/activityInfo/list' }) }
+async function fetchDataById(id: string) { const response = await api.getById(id); Object.assign(activityInfo, response.data) }
+
+onMounted(init)
+</script>
+
 <template>
   <div class="app-container">
     <el-form label-width="120px">
-
-      <el-form-item label="活动名称">
-        <el-input v-model="activityInfo.activityName"/>
-      </el-form-item>
+      <el-form-item label="活动名称"><el-input v-model="activityInfo.activityName" /></el-form-item>
       <el-form-item label="活动类型">
         <el-radio-group v-model="activityInfo.activityType">
-          <el-radio label="FULL_REDUCTION">满减</el-radio>
-          <el-radio label="FULL_DISCOUNT">满量打折</el-radio>
+          <el-radio value="FULL_REDUCTION">满减</el-radio>
+          <el-radio value="FULL_DISCOUNT">满量打折</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="活动时间">
-        <el-date-picker
-          v-model="activityInfo.startTime"
-          type="date"
-          placeholder="选择开始日期"
-          value-format="yyyy-MM-dd" />
+        <el-date-picker v-model="activityInfo.startTime" type="date" placeholder="选择开始日期" value-format="YYYY-MM-DD" />
         至
-        <el-date-picker
-          v-model="activityInfo.endTime"
-          type="date"
-          placeholder="选择开始日期"
-          value-format="yyyy-MM-dd" />
+        <el-date-picker v-model="activityInfo.endTime" type="date" placeholder="选择结束日期" value-format="YYYY-MM-DD" />
       </el-form-item>
-      <el-form-item label="活动描述">
-        <el-input v-model="activityInfo.activityDesc" :rows="3" type="textarea"/>
-      </el-form-item>
-
+      <el-form-item label="活动描述"><el-input v-model="activityInfo.activityDesc" type="textarea" :rows="3" /></el-form-item>
       <el-form-item>
         <el-button :disabled="saveBtnDisabled" type="primary" @click="saveOrUpdate">保存</el-button>
         <el-button @click="back">返回</el-button>
@@ -35,103 +69,3 @@
     </el-form>
   </div>
 </template>
-
-<script>
-
-import api from '@/api/activity/activityInfo'
-
-const defaultForm = {
-  id: '',
-  activityName: '',
-  activityType: 'FULL_REDUCTION',
-  activityDesc: '',
-  startTime: '',
-  endTime: ''
-}
-
-export default {
-  data() {
-    return {
-      activityInfo: defaultForm,
-      saveBtnDisabled: false
-    }
-  },
-
-  // 监听器
-  watch: {
-    $route(to, from) {
-      console.log('路由变化......')
-      console.log(to)
-      console.log(from)
-      this.init()
-    }
-  },
-
-  // 生命周期方法（在路由切换，组件不变的情况下不会被调用）
-  created() {
-    console.log('form created ......')
-    this.init()
-  },
-
-  methods: {
-
-    // 表单初始化
-    init() {
-      // debugger
-      if (this.$route.params && this.$route.params.id) {
-        const id = this.$route.params.id
-        this.fetchDataById(id)
-      } else {
-        // 对象拓展运算符：拷贝对象，而不是赋值对象的引用
-        this.activityInfo = { ...defaultForm }
-      }
-    },
-
-    saveOrUpdate() {
-      this.saveBtnDisabled = true // 防止表单重复提交
-      if (!this.activityInfo.id) {
-        this.saveData()
-      } else {
-        this.updateData()
-      }
-    },
-
-    // 新增
-    saveData() {
-      api.save(this.activityInfo).then(response => {
-        if (response.code) {
-          this.$message({
-            type: 'success',
-            message: response.message
-          })
-          this.$router.push({ path: '/activity/activityInfo/list' })
-        }
-      })
-    },
-
-    // 根据id更新记录
-    updateData() {
-      api.updateById(this.activityInfo).then(response => {
-        if (response.code) {
-          this.$message({
-            type: 'success',
-            message: response.message
-          })
-          this.$router.push({ path: '/activity/activityInfo/list' })
-        }
-      })
-    },
-
-    back() {
-      this.$router.push({ path: '/activity/activityInfo/list' })
-    },
-
-    // 根据id查询记录
-    fetchDataById(id) {
-      api.getById(id).then(response => {
-        this.activityInfo = response.data
-      })
-    }
-  }
-}
-</script>

@@ -1,8 +1,4 @@
-// https://github.com/michael-ciniawsky/postcss-load-config
-
-module.exports = {
-  'plugins': {
-    // to edit target browsers: use "browserslist" field in package.json
-    'autoprefixer': {}
-  }
+// Vite 内置 autoprefixer（通过 browserslist），无需额外配置
+export default {
+  plugins: []
 }

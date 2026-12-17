@@ -1,3 +1,17 @@
+<script setup lang="ts">
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-groupbuy
+ * 描述：主内容区（Vue 3 router-view 过渡动画）
+ */
+import { useRoute } from 'vue-router'
+import { computed } from 'vue'
+
+const route = useRoute()
+const key = computed(() => route.path)
+</script>
+
 <template>
   <section class="app-main">
     <transition name="fade-transform" mode="out-in">
@@ -6,20 +20,8 @@
   </section>
 </template>
 
-<script>
-export default {
-  name: 'AppMain',
-  computed: {
-    key() {
-      return this.$route.path
-    }
-  }
-}
-</script>
-
 <style scoped>
 .app-main {
-  /*50 = navbar  */
   min-height: calc(100vh - 50px);
   width: 100%;
   position: relative;
@@ -29,12 +31,8 @@ export default {
   padding-top: 50px;
 }
 </style>
-
 <style lang="scss">
-// fix css style bug in open el-dialog
-.el-popup-parent--hidden {
-  .fixed-header {
-    padding-right: 15px;
-  }
+.el-popup-parent--hidden .fixed-header {
+  padding-right: 15px;
 }
 </style>
