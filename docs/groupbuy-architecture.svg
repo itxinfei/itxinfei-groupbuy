@@ -13,17 +13,17 @@
   <g>
     <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">网关层</text>
-    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">ssyx-service-gateway　路由 / 鉴权</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-groupbuy-service-gateway　路由 / 鉴权</text>
   </g>
   <g>
     <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">业务层</text>
-    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">ssyx-service　平台 / 团长 / 会员（按域分包）</text>
+    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-groupbuy-service　平台 / 团长 / 会员（按域分包）</text>
   </g>
   <g>
     <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">支撑层</text>
-    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">ssyx-service-client · ssyx-model · ssyx-common</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-groupbuy-service-client · itxinfei-groupbuy-model · itxinfei-groupbuy-common</text>
   </g>
   <g>
     <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>

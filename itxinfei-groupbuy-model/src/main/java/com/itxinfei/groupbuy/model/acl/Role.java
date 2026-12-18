@@ -1,0 +1,31 @@
+//
+//
+package com.itxinfei.groupbuy.model.acl;
+
+import com.itxinfei.groupbuy.model.base.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.Data;
+
+/**
+ * <p>
+ * 角色
+ * </p>
+ *
+ * @author itxinfei
+ * @since 2019-11-08
+ */
+@Data
+@TableName("role")
+public class Role extends BaseEntity {
+	
+	private static final long serialVersionUID = 1L;
+	
+	@TableField("role_name")
+	private String roleName;
+
+	@TableField("remark")
+	private String remark;
+
+}
+

@@ -1,7 +1,7 @@
 # 心飞社区团购设计规范
 
-适用范围：`itxinfei-groupbuy/ssyx-admin`（管理端，Vue 2.6 + Element UI 2.13.2）。
-`ssyx-tuan` 为团长端，按移动端约束单独处理，不套用本规范。
+适用范围：`itxinfei-groupbuy/itxinfei-groupbuy-admin`（管理端，Vue 2.6 + Element UI 2.13.2）。
+`itxinfei-groupbuy-tuan` 为团长端，按移动端约束单独处理，不套用本规范。
 
 ## 1. 定位
 

@@ -87,7 +87,7 @@ The functional architecture has three layers:
 
 ### Technical architecture
 
-The backend is a Spring Cloud microservices architecture: Gateway as the entry, Nacos for registry/config, OpenFeign for service calls, Redis/Redisson for cache and distributed locks, RabbitMQ for async peak shaving, ElasticSearch + Kibana for search, OSS for file storage, and Knife4j for API docs. The admin console (`ssyx-admin`) is Vue 3 + Element Plus; the leader/user mini-program (`ssyx-tuan`) is a uni-app project.
+The backend is a Spring Cloud microservices architecture: Gateway as the entry, Nacos for registry/config, OpenFeign for service calls, Redis/Redisson for cache and distributed locks, RabbitMQ for async peak shaving, ElasticSearch + Kibana for search, OSS for file storage, and Knife4j for API docs. The admin console (`itxinfei-groupbuy-admin`) is Vue 3 + Element Plus; the leader/user mini-program (`itxinfei-groupbuy-tuan`) is a uni-app project.
 
 ### Core technologies
 
@@ -106,15 +106,15 @@ The backend is a Spring Cloud microservices architecture: Gateway as the entry, 
 
 ### Project modules
 
-The final server-side architecture modules, with root parent `guigu-ssyx-parent`:
+The final server-side architecture modules, with root parent `itxinfei-groupbuy-parent`:
 
-- `ssyx-common` — common parent module: `common-util` (core utilities), `service-util` (service utilities), `rabbit-util` (RabbitMQ utilities)
-- `ssyx-model` — entity classes
-- `ssyx-service` — system microservices
-- `ssyx-service-client` — remote-call encapsulation
-- `ssyx-service-gateway` — API gateway
+- `itxinfei-groupbuy-common` — common parent module: `common-util` (core utilities), `service-util` (service utilities), `rabbit-util` (RabbitMQ utilities)
+- `itxinfei-groupbuy-model` — entity classes
+- `itxinfei-groupbuy-service` — system microservices
+- `itxinfei-groupbuy-service-client` — remote-call encapsulation
+- `itxinfei-groupbuy-service-gateway` — API gateway
 
-Entities, database scripts, utilities and front-end sources live under `docs/` and the `ssyx-*` directories; entity classes can be copied into the `model` module directly.
+Entities live in the `itxinfei-groupbuy-model` module, the database script is `数据库.sql` at the root, and the front-end sources are in the `itxinfei-groupbuy-admin` (console) and `itxinfei-groupbuy-tuan` (mini-program) directories.
 
 ## Key numbers
 
@@ -127,12 +127,12 @@ The figures below come from the core technology list and module structure; they 
 
 ## Startup commands
 
-The backend is a multi-module Maven project (root parent `guigu-ssyx-parent`); start in the order registry → gateway → microservices:
+The backend is a multi-module Maven project (root parent `itxinfei-groupbuy-parent`); start in the order registry → gateway → microservices:
 
 ```bash
 mvn clean install        # build all modules from the root
 # Start Nacos, then service-* microservices, then the gateway.
-# Front-end and database scripts are under docs/ and the ssyx-* directories.
+# Database script: 数据库.sql at the root; front-ends: itxinfei-groupbuy-admin / itxinfei-groupbuy-tuan.
 ```
 
 ## Interface screenshots
@@ -165,7 +165,7 @@ mvn clean install        # build all modules from the root
 
 ## Boundaries
 
-- This is a community group-buying microservices learning / secondary-development project; the images in the courseware are business-flow and architecture diagrams, not running-interface screenshots.
+- This is a community group-buying microservices project for learning / secondary development; the screenshots above are real captures from the bundled online demo.
 - The online demo uses static mock data and does not connect to a real backend; no production-grade load testing or security audit has been done. Complete your own verification before connecting real payments.
 
 ## License

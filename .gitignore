@@ -27,3 +27,7 @@ replay_pid*
 
 # Maven 构建产物
 target/
+
+# 课程资料（课件/讲义/课程代码副本）已于 2026-12-18 去第三方血统时移出仓库，
+# 本地留底在 D:\MyCode\_backup-rename-20261210\debrand-itxinfei-groupbuy-removed\，禁止再入库
+docs/0[0-5]-*/

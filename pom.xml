@@ -4,16 +4,16 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.atguigu</groupId>
+    <groupId>com.itxinfei</groupId>
     <artifactId>itxinfei-groupbuy</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>ssyx-common</module>
-        <module>ssyx-model</module>
-        <module>ssyx-service</module>
-        <module>ssyx-service-client</module>
-        <module>ssyx-service-gateway</module>
+        <module>itxinfei-groupbuy-common</module>
+        <module>itxinfei-groupbuy-model</module>
+        <module>itxinfei-groupbuy-service</module>
+        <module>itxinfei-groupbuy-service-client</module>
+        <module>itxinfei-groupbuy-service-gateway</module>
     </modules>
 
     <parent>
