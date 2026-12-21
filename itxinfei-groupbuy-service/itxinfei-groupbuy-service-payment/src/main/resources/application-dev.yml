@@ -61,7 +61,8 @@ spring:
 weixin:
   #小程序微信公众平台appId
   appid: YOUR_WX_APPID
-  partner: 1481962542
-  partnerkey: MXb72b9RfshXZD4FRGV5KLqmv5bx9LT9
+  partner: ${WEIXIN_MCH_ID:1481962542}
+  # 商户 API 密钥只从环境变量读，缺失则签不出支付请求（不保留仓库内明文）
+  partnerkey: ${WEIXIN_PARTNERKEY:}
   notifyurl: http://127.0.0.1:8000/api/payment/weixin/notify
   cert: C:\data\apiclient_cert.p12
