@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     # 该仓已升级 Boot 4.0.10 / JDK 25（25 个模块全量编译通过）；itxinfei-groupbuy-admin / itxinfei-groupbuy-tuan 为 Vue2 老栈，暂不纳入。
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
