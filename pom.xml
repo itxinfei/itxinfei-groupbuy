@@ -37,7 +37,7 @@
         <easyexcel.version>4.0.3</easyexcel.version>
         <aliyun.version>4.1.1</aliyun.version>
         <oss.version>3.9.1</oss.version>
-        <jodatime.version>2.10.1</jodatime.version>
+        <jodatime.version>2.15.2</jodatime.version>
         <commons-lang3.version>3.21.0</commons-lang3.version>
         <xxl-job.version>3.5.0</xxl-job.version>
         <commons-io.version>2.22.0</commons-io.version>
