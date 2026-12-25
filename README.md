@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-groupbuy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-groupbuy/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-groupbuy/demo/app/"><b>🛒 用户端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-groupbuy/demo/leader/"><b>🧺 团长工作台演示</b></a>
+  <a href="https://itxinfei-groupbuy.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-groupbuy.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-groupbuy.pages.dev/demo/app/"><b>🛒 用户端演示</b></a> ·
+  <a href="https://itxinfei-groupbuy.pages.dev/demo/leader/"><b>🧺 团长工作台演示</b></a>
 </p>
 
 <p align="center">
