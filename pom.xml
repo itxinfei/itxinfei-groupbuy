@@ -36,7 +36,8 @@
         <httpclient.version>4.5.14</httpclient.version>
         <easyexcel.version>4.0.3</easyexcel.version>
         <aliyun.version>4.1.1</aliyun.version>
-        <oss.version>3.9.1</oss.version>
+        <!-- 拉齐 mall-pro 的 3.18.5；service-product 已改为引用本属性，原硬编码 3.9.1 已移除 -->
+        <oss.version>3.18.5</oss.version>
         <jodatime.version>2.10.1</jodatime.version>
         <commons-lang3.version>3.21.0</commons-lang3.version>
         <xxl-job.version>3.5.0</xxl-job.version>
