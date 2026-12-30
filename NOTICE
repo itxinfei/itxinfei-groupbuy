@@ -1,0 +1,11 @@
+心飞团购（itxinfei-groupbuy）
+Copyright 2026 itxinfei
+
+本产品依据 Apache License 2.0 授权，许可证全文见仓库根目录 LICENSE 文件。
+
+许可边界（子目录）：
+
+- itxinfei-groupbuy-admin/ 另行适用其随附的 LICENSE（MIT License）。该子目录内代码的原始著作权归原作者所有，本仓根 LICENSE 不覆盖、也不构成对其再许可。
+- 该子目录 LICENSE 现有的 “Copyright (c) 2026 itxinfei” 一行仅应理解为覆盖我方二次开发部分；其原始上游（“尚上优选”）的著作权人身份与许可尚待核实。
+
+本 NOTICE 仅出于归属声明目的而提供，不替代、也不修改任何第三方的许可条款。
