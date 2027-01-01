@@ -19,7 +19,7 @@ import java.util.Map;
  * 活动表 前端控制器
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-04-07
  */
 @RestController

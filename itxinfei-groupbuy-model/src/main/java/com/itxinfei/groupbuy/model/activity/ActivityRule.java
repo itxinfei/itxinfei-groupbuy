@@ -13,7 +13,7 @@ import java.math.BigDecimal;
  * ActivityRule
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @TableName("activity_rule")

@@ -20,3 +20,5 @@ jobs:
           cache: maven
       - name: 编译全模块（跳过测试）
         run: mvn -B -DskipTests compile
+      - name: 单元测试门禁
+        run: mvn -B test

@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 仓库表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-04-03
  */
 public interface WareService extends IService<Ware> {

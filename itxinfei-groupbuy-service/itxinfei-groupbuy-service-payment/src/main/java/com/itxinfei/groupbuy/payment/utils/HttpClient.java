@@ -32,7 +32,7 @@ import java.util.Map;
 /**
  * http请求客户端
  * 
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * 
  */
 public class HttpClient {

@@ -11,7 +11,7 @@ import java.io.Serializable;
  * 用户查询实体
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-11-08
  */
 @Data

@@ -12,7 +12,7 @@ import java.util.List;
  * OrderDetailActivity
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class CartInfoVo implements Serializable {

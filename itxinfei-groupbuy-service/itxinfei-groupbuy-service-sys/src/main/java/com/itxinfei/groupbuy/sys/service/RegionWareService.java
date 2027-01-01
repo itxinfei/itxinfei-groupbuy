@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 城市仓库关联表 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-04-03
  */
 public interface RegionWareService extends IService<RegionWare> {

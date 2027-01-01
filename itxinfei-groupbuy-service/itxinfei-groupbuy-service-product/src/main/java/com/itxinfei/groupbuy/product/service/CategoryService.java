@@ -11,7 +11,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * 商品三级分类 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-04-04
  */
 public interface CategoryService extends IService<Category> {

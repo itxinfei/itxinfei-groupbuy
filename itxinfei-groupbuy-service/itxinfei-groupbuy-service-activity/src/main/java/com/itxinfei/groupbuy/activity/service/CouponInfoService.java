@@ -14,7 +14,7 @@ import java.util.Map;
  * 优惠券信息 服务类
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2023-04-07
  */
 public interface CouponInfoService extends IService<CouponInfo> {

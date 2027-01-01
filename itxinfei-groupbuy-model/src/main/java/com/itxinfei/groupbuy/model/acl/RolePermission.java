@@ -12,7 +12,7 @@ import lombok.Data;
  * 角色权限
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2019-11-08
  */
 @Data

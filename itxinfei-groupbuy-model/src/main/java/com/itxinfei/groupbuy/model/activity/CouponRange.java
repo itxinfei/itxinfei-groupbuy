@@ -11,7 +11,7 @@ import lombok.Data;
  * CouponRange
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @TableName("coupon_range")

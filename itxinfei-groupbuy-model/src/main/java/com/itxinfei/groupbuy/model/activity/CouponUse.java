@@ -13,7 +13,7 @@ import java.util.Date;
  * CouponUse
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @TableName("coupon_use")

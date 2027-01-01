@@ -13,7 +13,7 @@ import java.util.List;
  * OrderDetailActivity
  * </p>
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class OrderConfirmVo implements Serializable {
